@@ -1,0 +1,578 @@
+--- a/views/nav.html
++++ b/views/nav.html
+@@ -1,12 +1,10 @@
+-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+-    <img src="/img/caps.jpeg" width="200">
+-    <div><a class="navbar-brand page-title" href="/students">XYZ University</a></div>
+-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+-        <ul class="navbar-nav mr-auto">
+-            <li class="nav-item active">
+-                <a class="nav-link" href="/">Home</a>
+-                <a class="nav-link" href="/students">Students list</a>
+-            </li>
+-        </ul>
++<nav class="navbar university-nav" aria-label="Main navigation">
++    <a class="university-brand" href="/students">
++        <img src="/img/caps.jpeg" width="96" height="64" alt="Graduation caps">
++        <span class="page-title">XYZ University</span>
++    </a>
++    <div class="university-links">
++        <a class="nav-link" href="/">Home</a>
++        <a class="nav-link" href="/students">Students list</a>
+     </div>
+-</nav>
+\ No newline at end of file
++</nav>
+--- a/views/header.html
++++ b/views/header.html
+@@ -2,6 +2,7 @@
+ <html lang="en">
+ <head>
+     <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link rel="stylesheet" href="/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/css/base.css">
+     <title>Students</title>
+--- a/views/supplier-form-fields.html
++++ b/views/supplier-form-fields.html
+@@ -1,33 +1,36 @@
+-<div class="alert alert-primary">
+-    All fields are required
+-</div>
++<p class="required-note">
++    All fields are required.
++</p>
++<div class="student-fields">
+ <div class="form-group">
+     <label for="name">Name</label>
+-    <input value="{{supplier.name}}" type="text" class="form-control" id="name" name="name" aria-describedby="nameHelp" placeholder="Enter name">
++    <input value="{{supplier.name}}" type="text" class="form-control" required id="name" name="name" aria-describedby="nameHelp" placeholder="Enter name">
+     <small id="nameHelp" class="form-text text-muted">Name of this student</small>
+ </div>
+ <div class="form-group">
+     <label for="address">Address</label>
+-    <input value="{{supplier.address}}" type="text" class="form-control" id="address" name="address" aria-describedby="addressHelp" placeholder="enter address">
++    <input value="{{supplier.address}}" type="text" class="form-control" required id="address" name="address" aria-describedby="addressHelp" placeholder="enter address">
+     <small id="addressHelp" class="form-text text-muted">Address for this student</small>
+ </div>
+ <div class="form-group">
+     <label for="city">City</label>
+-    <input value="{{supplier.city}}" type="text" class="form-control" id="city" name="city" aria-describedby="cityHelp" placeholder="enter city">
++    <input value="{{supplier.city}}" type="text" class="form-control" required id="city" name="city" aria-describedby="cityHelp" placeholder="enter city">
+     <small id="cityHelp" class="form-text text-muted">City for this student</small>
+ </div>
+ <div class="form-group">
+     <label for="state">State</label>
+-    <input value="{{supplier.state}}" type="text" class="form-control" id="state" name="state" aria-describedby="stateHelp" placeholder="enter state">
++    <input value="{{supplier.state}}" type="text" class="form-control" required id="state" name="state" aria-describedby="stateHelp" placeholder="enter state">
+     <small id="stateHelp" class="form-text text-muted">State for this student</small>
+ </div>
+ <div class="form-group">
+     <label for="email">Email</label>
+-    <input value="{{supplier.email}}" type="email" class="form-control" id="email" name="email" aria-describedby="emailHelp" placeholder="enter email">
++    <input value="{{supplier.email}}" type="email" class="form-control" required id="email" name="email" aria-describedby="emailHelp" placeholder="enter email">
+     <small id="emailHelp" class="form-text text-muted">Email for this student</small>
+ </div>
+ <div class="form-group">
+     <label for="phone">Phone</label>
+-    <input value="{{supplier.phone}}" type="text" class="form-control" id="phone" name="phone" aria-describedby="phoneHelp" placeholder="enter phone">
++    <input value="{{supplier.phone}}" type="text" class="form-control" required id="phone" name="phone" aria-describedby="phoneHelp" placeholder="enter phone">
+     <small id="phoneHelp" class="form-text text-muted">Phone number for this student</small>
+-</div>
+\ No newline at end of file
++</div>
++</div>
++<script src="/js/students.js" defer></script>
+--- a/views/home.html
++++ b/views/home.html
+@@ -1,10 +1,13 @@
+ {{>header}}
+ <div class="container">
+     {{>nav}}
+-    <div class="container">
++    <div class="welcome-panel">
+         <h1>Welcome</h1>
+         <p>Use this app to keep track of your student inquiries</p>
+-        <p><a href="/students">List of students</a></p>
++        <div class="welcome-actions">
++            <a class="btn btn-primary" href="/students">List of students</a>
++            <a class="btn btn-outline-secondary" href="/supplier-add">Add a new student</a>
++        </div>
+     </div>
+ </div>
+ {{>footer}}
+--- a/views/supplier-list-all.html
++++ b/views/supplier-list-all.html
+@@ -1,8 +1,27 @@
+ {{>header}}
+ <div class="container">
+     {{>nav}}
+-    <h1>All students</h1>
++    <div class="page-heading">
++        <div>
++            <h1>All students</h1>
++            <p class="page-description">View and manage student records.</p>
++        </div>
++        <a class="btn btn-primary" href="/supplier-add">Add a new student</a>
++    </div>
++    {{#message}}
++    <div class="alert alert-success" role="status">{{message}}</div>
++    {{/message}}
++    <section class="records-panel" aria-label="Student records">
++    <div class="form-group search-toolbar">
++        <label for="student-search">Search students by name, city or email</label>
++        <input type="search" class="form-control" id="student-search"
++               placeholder="Type a name, city or email" aria-controls="student-rows"
++               aria-describedby="student-search-status">
++        <small id="student-search-status" class="form-text text-muted" role="status" aria-live="polite"></small>
++    </div>
++    <div class="table-responsive" role="region" aria-label="Student records table" tabindex="0">
+     <table class="table table-hover">
++        <caption class="sr-only">Student contact records and edit links</caption>
+         <thead>
+         <tr>
+             <th scope="col">Name</th>
+@@ -11,25 +30,29 @@
+             <th scope="col">State</th>
+             <th scope="col">Email</th>
+             <th scope="col">Phone</th>
+-            <th scope="col"></th>
++            <th scope="col">Action</th>
+         </tr>
+         </thead>
+-        <tbody>
++        <tbody id="student-rows">
+         {{#students}}
+-        <tr>
+-            <th scope="row">{{name}}</th>
++        <tr data-student-row>
++            <th scope="row" data-search-field>{{name}}</th>
+             <td>{{address}}</td>
+-            <td>{{city}}</td>
++            <td data-search-field>{{city}}</td>
+             <td>{{state}}</td>
+-            <td>{{email}}</td>
++            <td data-search-field>{{email}}</td>
+             <td>{{phone}}</td>
+-            <td><h4><span class="badge badge-info"><a class="text-light"
+-                                                      href="/supplier-update/{{id}}">edit</a></span></h4></td>
++            <td><a class="btn btn-outline-primary btn-sm" href="/supplier-update/{{id}}" aria-label="Edit {{name}}">Edit</a></td>
+         </tr>
+         {{/students}}
++        <tr id="student-no-results" hidden>
++            <td colspan="7">No students match your search.</td>
++        </tr>
+         </tbody>
+     </table>
+-    <h4><a class="badge badge-success" href="/supplier-add">Add a new student</a></h4>
++    </div>
++    </section>
+ 
+ </div>
++<script src="/js/students.js" defer></script>
+ {{>footer}}
+--- a/views/supplier-add.html
++++ b/views/supplier-add.html
+@@ -1,6 +1,13 @@
+ {{>header}}
+ <div class="container">
+     {{>nav}}
++    <div class="page-heading form-heading">
++        <div>
++            <a class="back-link" href="/students">&larr; Back to students</a>
++            <h1>Add student</h1>
++            <p class="page-description">Enter the student’s contact details.</p>
++        </div>
++    </div>
+     <div class="mt-2">
+         {{#errors}}
+         <div class="alert alert-warning" role="alert">
+@@ -8,9 +15,12 @@
+         </div>
+         {{/errors}}
+     </div>
+-    <form action="/supplier-add" method="POST">
++    <form action="/supplier-add" method="POST" class="student-form">
+         {{>supplier-form-fields}}
+-        <button type="submit" class="btn btn-primary">Submit</button>
++        <div class="form-actions">
++            <button type="submit" class="btn btn-primary">Save student</button>
++            <a class="btn btn-outline-secondary" href="/students">Cancel</a>
++        </div>
+     </form>
+ 
+ </div>
+--- a/views/supplier-update.html
++++ b/views/supplier-update.html
+@@ -1,6 +1,13 @@
+ {{>header}}
+ <div class="container">
+     {{>nav}}
++    <div class="page-heading form-heading">
++        <div>
++            <a class="back-link" href="/students">&larr; Back to students</a>
++            <h1>Edit student</h1>
++            <p class="page-description">Review and update the student’s contact details.</p>
++        </div>
++    </div>
+     <div class="mt-2">
+         {{#errors}}
+         <div class="alert alert-warning" role="alert">
+@@ -9,16 +16,22 @@
+         {{/errors}}
+     </div>
+     {{#supplier}}
+-    <form action="/supplier-update" method="POST">
++    <form action="/supplier-update" method="POST" class="student-form">
+         <input type="hidden" id="id" name="id" value="{{id}}">
+         {{>supplier-form-fields}}
+-        <button type="submit" class="btn btn-primary">Submit</button>
++        <div class="form-actions">
++            <button type="submit" class="btn btn-primary">Save changes</button>
++            <a class="btn btn-outline-secondary" href="/students">Cancel</a>
++        </div>
+     </form>
+ 
+-    <!-- Button trigger modal -->
+-    <button type="button" class="float-right btn btn-danger" data-toggle="modal" data-target="#exampleModal">
++    <!-- Deletion stays separate from saving the form. -->
++    <div class="delete-section">
++    <p>Remove this student record</p>
++    <button type="button" class="btn btn-outline-danger" data-toggle="modal" data-target="#exampleModal">
+         Delete this student
+     </button>
++    </div>
+ 
+     <!-- Modal -->
+     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+@@ -34,7 +47,7 @@
+                     Are you sure you want to delete student {{name}}?
+                 </div>
+                 <div class="modal-footer">
+-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
++                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                     <form action="/supplier-remove/{{id}}" method="POST">
+                         <button type="submit" class="float-right btn btn-danger">Delete this student</button>
+                     </form>
+--- a/app/controller/supplier.controller.js
++++ b/app/controller/supplier.controller.js
+@@ -6,12 +6,13 @@
+ 
+ exports.create = [
+ 
+-    // Validate and sanitize the name field.
+-    body('name', 'The student name is required').trim().isLength({min: 1}).escape(),
+-    body('address', 'The student address is required').trim().isLength({min: 1}).escape(),
+-    body('city', 'The student city is required').trim().isLength({min: 1}).escape(),
+-    body('state', 'The student state is required').trim().isLength({min: 1}).escape(),
+-    body('phone', 'Phone number should be 10 digit number plus optional country code').trim().isMobilePhone().escape(),
++    // Validate required fields and trim submitted values. Mustache escapes displayed values.
++    body('name', 'The student name is required').trim().isLength({min: 1}),
++    body('address', 'The student address is required').trim().isLength({min: 1}),
++    body('city', 'The student city is required').trim().isLength({min: 1}),
++    body('state', 'The student state is required').trim().isLength({min: 1}),
++    body('email', 'Enter a valid email address').trim().isEmail(),
++    body('phone', 'Phone number should be 10 digit number plus optional country code').trim().isMobilePhone(),
+ 
+     // Process request after validation and sanitization.
+     (req, res, next) => {
+@@ -19,18 +20,18 @@
+         // Extract the validation errors from a request.
+         const errors = validationResult(req);
+ 
+-        // Create a genre object with escaped and trimmed data.
++        // Preserve submitted values when redisplaying a validation error.
+         const supplier = new Supplier(req.body);
+ 
+         if (!errors.isEmpty()) {
+             // There are errors. Render the form again with sanitized values/error messages.
+-            res.render('supplier-add', {title: 'Create Genre', supplier: supplier, errors: errors.array()});
++            res.status(400).render('supplier-add', {supplier: supplier, errors: errors.array()});
+         } else {
+             // Data from form is valid., save to db
+             Supplier.create(supplier, (err, data) => {
+                 if (err)
+-                    res.render("500", {message: `Error occurred while creating the Student.`});
+-                else res.redirect("/students");
++                    res.status(500).render("500", {message: `Error occurred while creating the Student.`});
++                else res.redirect("/students?status=added");
+             });
+         }
+     }
+@@ -39,8 +40,18 @@
+ exports.findAll = (req, res) => {
+     Supplier.getAll((err, data) => {
+         if (err)
+-            res.render("500", {message: "The was a problem retrieving the list of students"});
+-        else res.render("supplier-list-all", {students: data});
++            res.status(500).render("500", {message: "There was a problem retrieving the list of students"});
++        else {
++            const messages = {
++                added: "Student added successfully.",
++                updated: "Student updated successfully.",
++                deleted: "Student deleted successfully."
++            };
++            const status = req.query.status;
++            const message = typeof status === "string" && Object.prototype.hasOwnProperty.call(messages, status)
++                ? messages[status] : null;
++            res.render("supplier-list-all", {students: data, message: message});
++        }
+     });
+ };
+ 
+@@ -52,7 +63,7 @@
+                     message: `Not found Student with id ${req.params.id}.`
+                 });
+             } else {
+-                res.render("500", {message: `Error retrieving student with id ${req.params.id}`});
++                res.status(500).render("500", {message: `Error retrieving student with id ${req.params.id}`});
+             }
+         } else res.render("supplier-update", {supplier: data});
+     });
+@@ -61,12 +72,13 @@
+ 
+ exports.update = [
+ 
+-    // Validate and sanitize the name field.
+-    body('name', 'The student name is required').trim().isLength({min: 1}).escape(),
+-    body('address', 'The student address is required').trim().isLength({min: 1}).escape(),
+-    body('city', 'The student city is required').trim().isLength({min: 1}).escape(),
+-    body('state', 'The student state is required').trim().isLength({min: 1}).escape(),
+-    body('phone', 'Phone number should be 10 digit number plus optional country code').trim().isMobilePhone().escape(),
++    // Validate required fields and trim submitted values. Mustache escapes displayed values.
++    body('name', 'The student name is required').trim().isLength({min: 1}),
++    body('address', 'The student address is required').trim().isLength({min: 1}),
++    body('city', 'The student city is required').trim().isLength({min: 1}),
++    body('state', 'The student state is required').trim().isLength({min: 1}),
++    body('email', 'Enter a valid email address').trim().isEmail(),
++    body('phone', 'Phone number should be 10 digit number plus optional country code').trim().isMobilePhone(),
+ 
+     // Process request after validation and sanitization.
+     (req, res, next) => {
+@@ -74,13 +86,12 @@
+         // Extract the validation errors from a request.
+         const errors = validationResult(req);
+ 
+-        // Create a genre object with escaped and trimmed data.
++        // Preserve submitted values when redisplaying a validation error.
+         const supplier = new Supplier(req.body);
+-        supplier.i
+ 
+         if (!errors.isEmpty()) {
+             // There are errors. Render the form again with sanitized values/error messages.
+-            res.render('supplier-update', {supplier: supplier, errors: errors.array()});
++            res.status(400).render('supplier-update', {supplier: supplier, errors: errors.array()});
+         } else {
+             // Data from form is valid., save to db
+             Supplier.updateById(
+@@ -93,9 +104,9 @@
+                                 message: `Student with id ${req.body.id} Not found.`
+                             });
+                         } else {
+-                            res.render("500", {message: `Error updating Student with id ${req.body.id}`});
++                            res.status(500).render("500", {message: `Error updating Student with id ${req.body.id}`});
+                         }
+-                    } else res.redirect("/students");
++                    } else res.redirect("/students?status=updated");
+                 }
+             );
+         }
+@@ -110,16 +121,16 @@
+                     message: `Not found Student with id ${req.params.id}.`
+                 });
+             } else {
+-                res.render("500", {message: `Could not delete Student with id ${req.body.id}`});
++                res.status(500).render("500", {message: `Could not delete Student with id ${req.params.id}`});
+             }
+-        } else res.redirect("/students");
++        } else res.redirect("/students?status=deleted");
+     });
+ };
+ 
+ exports.removeAll = (req, res) => {
+     Supplier.removeAll((err, data) => {
+         if (err)
+-            res.render("500", {message: `Some error occurred while removing all students.`});
++            res.status(500).render("500", {message: `Some error occurred while removing all students.`});
+         else res.send({message: `All students were deleted successfully!`});
+     });
+ };
+\ No newline at end of file
+--- a/public/css/base.css
++++ b/public/css/base.css
+@@ -1,4 +1,130 @@
+-.page-title{
+-    padding-left: 20px;
+-    font-size: 4em;
+-}
+\ No newline at end of file
++/* Small presentation layer over the existing, locally hosted Bootstrap. */
++:root {
++    --ink: #243448;
++    --muted: #627186;
++    --blue: #245b91;
++    --navy: #19354d;
++    --line: #dce3eb;
++    --surface: #ffffff;
++}
++body {
++    background: #f3f5f8;
++    color: var(--ink);
++    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
++    font-size: 15px;
++    line-height: 1.6;
++    padding-bottom: 48px;
++}
++body > .container { max-width: 1200px; }
++a { color: var(--blue); }
++a:hover { color: #17426e; }
++.university-nav {
++    background: var(--navy);
++    border-radius: 0 0 8px 8px;
++    padding: 18px 24px;
++    gap: 20px;
++    margin-bottom: 36px;
++}
++.university-brand {
++    display: flex;
++    align-items: center;
++    gap: 18px;
++    color: #fff;
++    min-width: 0;
++}
++.university-brand:hover { color: #fff; text-decoration: none; }
++.university-brand img {
++    width: 96px;
++    height: 64px;
++    object-fit: cover;
++    border-radius: 4px;
++    flex-shrink: 0;
++}
++.page-title { font-size: 25px; font-weight: 600; letter-spacing: -.4px; }
++.university-links { display: flex; gap: 6px; }
++.university-links .nav-link { color: #fff; padding: 8px 12px; border-radius: 4px; }
++.university-links .nav-link:hover,
++.university-links .nav-link:focus-visible { background: #2c4b65; text-decoration: none; }
++.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
++h1 { font-size: 30px; font-weight: 650; letter-spacing: -.6px; margin-bottom: 6px; }
++.page-description { color: var(--muted); margin-bottom: 0; }
++.records-panel, .student-form, .welcome-panel {
++    background: var(--surface);
++    border: 1px solid var(--line);
++    border-radius: 8px;
++}
++.search-toolbar { padding: 22px 24px 18px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
++.search-toolbar .form-control { max-width: 520px; }
++label { font-weight: 600; font-size: 14px; margin-bottom: 7px; }
++.form-control {
++    border-color: #bdc9d6;
++    border-radius: 5px;
++    min-height: 43px;
++    color: var(--ink);
++    font-size: 15px;
++}
++.form-control::placeholder { color: #718095; }
++.form-control:focus {
++    border-color: var(--blue);
++    box-shadow: 0 0 0 3px rgba(36,91,145,.14);
++}
++.table { margin-bottom: 0; color: var(--ink); }
++.table thead th { background: #f7f9fb; color: #536176; font-size: 13px; font-weight: 600; border-top: 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
++.table th, .table td { padding: 16px 18px; vertical-align: middle; border-top-color: #e9edf2; }
++.table tbody th { font-weight: 600; min-width: 150px; }
++.table td { font-size: 14px; }
++.table td:nth-child(5), .table td:nth-child(6) { white-space: nowrap; }
++.table-hover tbody tr:hover { background: #f3f7fb; }
++#student-no-results td { padding: 40px 24px; color: var(--muted); text-align: center; }
++.btn { font-size: 14px; font-weight: 600; border-radius: 5px; padding: 10px 17px; }
++.btn-sm { padding: 5px 12px; font-size: 13px; }
++.btn-primary { background: var(--blue); border-color: var(--blue); }
++.btn-primary:hover, .btn-primary:focus { background: #194773; border-color: #194773; }
++.btn-outline-primary { color: var(--blue); border-color: #afc4d9; }
++.btn-outline-primary:hover { background: var(--blue); border-color: var(--blue); }
++.btn-outline-secondary { color: #4d5c6d; border-color: #bbc6d1; }
++.btn-outline-secondary:hover { color: #fff; background: #526378; border-color: #526378; }
++.btn-outline-danger { color: #a52f39; border-color: #d4adb0; }
++.btn-outline-danger:hover { background: #a52f39; border-color: #a52f39; }
++.btn-danger { background: #a52f39; border-color: #a52f39; }
++.alert { border-radius: 5px; font-size: 14px; }
++.alert-success { color: #21583e; background: #edf7f0; border-color: #c6dfce; }
++.alert-warning { color: #725318; background: #fff8e8; border-color: #ead7a8; }
++.form-heading, .student-form, .delete-section { max-width: 800px; }
++.back-link { display: inline-block; font-size: 14px; margin-bottom: 16px; }
++.student-form { padding: 28px; }
++.required-note { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
++.student-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px 24px; }
++.student-fields .form-group { min-width: 0; margin-bottom: 18px; }
++.form-text { font-size: 12px; }
++.text-muted { color: var(--muted) !important; }
++.form-actions { display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); padding-top: 22px; margin-top: 6px; }
++.delete-section { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
++.delete-section p { color: var(--muted); margin: 0; font-size: 14px; }
++.modal-content { border: 1px solid var(--line); border-radius: 8px; }
++.modal-header, .modal-footer { padding: 18px 22px; border-color: var(--line); }
++.modal-body { padding: 24px 22px; }
++.modal-title { font-size: 20px; font-weight: 600; }
++.welcome-panel { max-width: 800px; margin: 48px auto; padding: 40px; border-top: 4px solid var(--blue); }
++.welcome-panel p { color: var(--muted); margin: 14px 0 26px; }
++.welcome-actions { display: flex; flex-wrap: wrap; gap: 12px; }
++a:focus-visible, button:focus-visible, .table-responsive:focus-visible { outline: 3px solid #3679b6; outline-offset: 3px; }
++@media (max-width: 767px) {
++    .university-nav { margin-bottom: 26px; padding: 16px; }
++    .page-title { font-size: 22px; }
++    .university-brand { gap: 12px; }
++    .university-brand img { width: 72px; height: 50px; }
++    .university-links { width: 100%; border-top: 1px solid #466076; padding-top: 10px; }
++    .university-links .nav-link { padding: 7px 12px; }
++    .page-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
++    h1 { font-size: 27px; }
++    .search-toolbar { padding: 18px; }
++    .table th, .table td { padding: 13px 15px; }
++    .student-form { padding: 20px; }
++    .student-fields { grid-template-columns: minmax(0,1fr); gap: 0; }
++    .delete-section { align-items: flex-start; flex-direction: column; }
++    .welcome-panel { margin: 24px auto; padding: 26px; }
++}
++@media (prefers-reduced-motion: reduce) {
++    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
++}
+--- /dev/null
++++ b/public/js/students.js
+@@ -0,0 +1,37 @@
++"use strict";
++
++// Use native browser validation and also reject whitespace-only required fields.
++document.querySelectorAll("form input[required]").forEach(function (input) {
++    function validateRequired() {
++        input.setCustomValidity(input.value && !input.value.trim()
++            ? "Please enter a value, not just spaces." : "");
++    }
++    input.addEventListener("input", validateRequired);
++    validateRequired();
++});
++
++// Filter rendered rows only. Searching never sends a request or changes records.
++const search = document.getElementById("student-search");
++if (search) {
++    const rows = Array.from(document.querySelectorAll("[data-student-row]"));
++    const empty = document.getElementById("student-no-results");
++    const status = document.getElementById("student-search-status");
++    function filterStudents() {
++        const query = search.value.trim().toLowerCase();
++        let matches = 0;
++        rows.forEach(function (row) {
++            const matched = Array.from(row.querySelectorAll("[data-search-field]"))
++                .some(function (cell) {
++                    return cell.textContent.toLowerCase().includes(query);
++                });
++            row.hidden = !matched;
++            if (matched) matches += 1;
++        });
++        empty.hidden = matches > 0;
++        empty.cells[0].textContent = rows.length
++            ? "No students match your search." : "No students have been added yet.";
++        status.textContent = "Showing " + matches + " of " + rows.length + " students.";
++    }
++    search.addEventListener("input", filterStudents);
++    filterStudents();
++}
