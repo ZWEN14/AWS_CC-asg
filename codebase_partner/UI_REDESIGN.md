@@ -2,7 +2,9 @@
 
 ## School-inspired colours
 
-The latest colour update uses the TAR UMT homepage as a visual reference: primary red `#e30613`, darker hover red `#b72025`, charcoal `#333`, and light neutral surfaces. It changes only `public/css/redesign.css`; the name search, sorting, CRUD routes, validation, and database behavior remain the same. This is a presentation update, so the assignment's meaningful enhancement is still the search and sorting controls.
+The latest colour update uses the TAR UMT homepage as a visual reference: primary red `#e30613`, darker hover red `#b72025`, charcoal `#333`, and light neutral surfaces. The name search, sorting, CRUD routes, validation, and database behavior remain the same. This is a presentation update, so the assignment's meaningful enhancement is still the search and sorting controls.
+
+The navigation uses the original `/img/caps.jpeg` graduation photo instead of the temporary X mark.
 
 Reference: https://tarc.edu.my/ and its `assets/css/red.css` stylesheet. This student project does not use the university's logo or claim to be its official website.
 
