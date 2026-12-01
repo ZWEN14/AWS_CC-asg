@@ -1,5 +1,11 @@
 # Student records UI refresh
 
+## School-inspired colours
+
+The latest colour update uses the TAR UMT homepage as a visual reference: primary red `#e30613`, darker hover red `#b72025`, charcoal `#333`, and light neutral surfaces. It changes only `public/css/redesign.css`; the name search, sorting, CRUD routes, validation, and database behavior remain the same. This is a presentation update, so the assignment's meaningful enhancement is still the search and sorting controls.
+
+Reference: https://tarc.edu.my/ and its `assets/css/red.css` stylesheet. This student project does not use the university's logo or claim to be its official website.
+
 This copy keeps the existing Express routes, database code, Secrets Manager setup, and CloudFormation template unchanged. It improves the student-facing pages and adds client-side name sorting and a clear-search control to the existing search feature.
 
 `APP_CHANGES.md` and `changes.patch` describe the earlier application changes. This file describes the additional UI work in this copy.

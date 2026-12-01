@@ -1,16 +1,27 @@
-/* Student records UI refresh. Loaded after base.css to keep the original styles intact. */
+/* TAR UMT website-inspired colour palette. Loaded after base.css. */
 :root {
-    --ink: #172b43;
-    --muted: #596b7d;
-    --blue: #155d86;
-    --navy: #142d46;
-    --line: #d9e3ec;
+    --ink: #333;
+    --muted: #5d5d5d;
+    --blue: #e30613;
+    --navy: #333;
+    --line: #e2e2e2;
     --surface: #fff;
 }
 
 body {
-    background: #f4f7fb;
+    background: #f7f7f8;
     color: var(--ink);
+}
+
+a:hover { color: #b72025; }
+a:focus-visible, button:focus-visible, .table-responsive:focus-visible {
+    outline-color: #e30613;
+}
+.form-control { border-color: #bcbcbc; }
+.form-control::placeholder { color: #707070; }
+.form-control:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(227, 6, 19, .16);
 }
 
 .app-shell { max-width: 1240px; }
@@ -22,7 +33,8 @@ body {
     flex-wrap: wrap;
     background: var(--navy);
     border-radius: 0 0 16px 16px;
-    box-shadow: 0 12px 28px rgba(18, 44, 70, .14);
+    border-top: 4px solid var(--blue);
+    box-shadow: 0 12px 28px rgba(51, 51, 51, .12);
     padding: 20px 28px;
     margin-bottom: 42px;
 }
@@ -35,18 +47,18 @@ body {
     height: 48px;
     flex: 0 0 48px;
     border-radius: 13px;
-    background: #d9e8f2;
-    color: var(--navy);
+    background: var(--blue);
+    color: #fff;
     font-size: 25px;
     font-weight: 800;
 }
 .brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-copy strong { color: #fff; font-size: 18px; letter-spacing: -.2px; }
-.brand-copy small { color: #c7d7e5; font-size: 12px; margin-top: 3px; }
+.brand-copy small { color: #e6e6e6; font-size: 12px; margin-top: 3px; }
 .university-links { align-items: center; }
-.university-links .nav-link { color: #e8f1f7; font-weight: 600; }
+.university-links .nav-link { color: #f2f2f2; font-weight: 600; }
 .university-links .nav-link:hover,
-.university-links .nav-link:focus-visible { background: #31536f; color: #fff; }
+.university-links .nav-link:focus-visible { background: #555; color: #fff; }
 
 .eyebrow {
     color: var(--blue);
@@ -63,14 +75,15 @@ h1 { color: var(--ink); font-size: 34px; font-weight: 700; line-height: 1.2; }
 .btn-primary {
     background: var(--blue);
     border-color: var(--blue);
-    box-shadow: 0 4px 10px rgba(21, 93, 134, .14);
+    box-shadow: 0 4px 10px rgba(227, 6, 19, .14);
 }
-.btn-primary:hover, .btn-primary:focus { background: #0e486c; border-color: #0e486c; }
-.btn-outline-primary { border-color: #abc5d9; }
+.btn-primary:hover, .btn-primary:focus { background: #b72025; border-color: #b72025; }
+.btn-outline-primary { border-color: #e30613; }
+.btn-outline-primary:hover, .btn-outline-primary:focus { background: #b72025; border-color: #b72025; color: #fff; }
 
 .records-panel, .student-form, .welcome-panel {
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(27, 53, 78, .06);
+    box-shadow: 0 8px 24px rgba(51, 51, 51, .06);
 }
 .records-panel { overflow: hidden; }
 .search-toolbar { padding: 24px 26px 16px; }
@@ -100,17 +113,17 @@ h1 { color: var(--ink); font-size: 34px; font-weight: 700; line-height: 1.2; }
     cursor: pointer;
 }
 .clear-search:hover { text-decoration: underline; }
-.clear-search:disabled { color: #8b9bab; cursor: default; text-decoration: none; }
+.clear-search:disabled { color: #777; cursor: default; text-decoration: none; }
 
 .table thead th {
-    background: #f1f5f9;
-    color: #455e73;
+    background: #f1f1f1;
+    color: #444;
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: .04em;
 }
-.table tbody tr:nth-child(even) { background: #fbfdff; }
-.table-hover tbody tr:hover { background: #edf5fa; }
+.table tbody tr:nth-child(even) { background: #fcfcfc; }
+.table-hover tbody tr:hover { background: #fff1f2; }
 .table th, .table td { padding: 17px 18px; }
 .table tbody th { color: var(--ink); }
 .table td:last-child { text-align: right; white-space: nowrap; }
@@ -124,17 +137,17 @@ h1 { color: var(--ink); font-size: 34px; font-weight: 700; line-height: 1.2; }
     font-weight: 700;
     margin: 0 0 15px;
 }
-.required-mark { color: #ad3441; font-weight: 700; }
+.required-mark { color: #b72025; font-weight: 700; }
 .student-fields { gap: 4px 24px; }
 .student-fields .form-group { margin-bottom: 19px; }
 .form-control { border-radius: 8px; }
 .form-actions { margin-top: 5px; }
 .delete-section {
     background: #fff;
-    border: 1px solid #ebd8dc;
+    border: 1px solid #e8c7cb;
     border-radius: 14px;
     padding: 22px 26px;
-    box-shadow: 0 8px 24px rgba(27, 53, 78, .04);
+    box-shadow: 0 8px 24px rgba(51, 51, 51, .04);
 }
 .delete-section h2 { margin-bottom: 4px; }
 .delete-section p { max-width: 440px; }
@@ -152,7 +165,7 @@ h1 { color: var(--ink); font-size: 34px; font-weight: 700; line-height: 1.2; }
 
 @media (max-width: 767px) {
     .university-nav { padding: 17px 18px; margin-bottom: 30px; }
-    .university-links { margin-top: 16px; }
+    .university-links { margin-top: 16px; border-top-color: #666; }
     .page-heading { gap: 16px; }
     .toolbar-grid { grid-template-columns: minmax(0, 1fr); }
     .student-form { padding: 23px; }
@@ -186,7 +199,7 @@ h1 { color: var(--ink); font-size: 34px; font-weight: 700; line-height: 1.2; }
         gap: 14px;
         width: 100%;
         min-width: 0;
-        border-top: 1px solid #e8eef3;
+        border-top: 1px solid #ececec;
         padding: 10px 14px;
         text-align: right;
         overflow-wrap: anywhere;
