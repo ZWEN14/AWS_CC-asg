@@ -1,0 +1,210 @@
+/* Student records UI refresh. Loaded after base.css to keep the original styles intact. */
+:root {
+    --ink: #172b43;
+    --muted: #596b7d;
+    --blue: #155d86;
+    --navy: #142d46;
+    --line: #d9e3ec;
+    --surface: #fff;
+}
+
+body {
+    background: #f4f7fb;
+    color: var(--ink);
+}
+
+.app-shell { max-width: 1240px; }
+
+.university-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background: var(--navy);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 12px 28px rgba(18, 44, 70, .14);
+    padding: 20px 28px;
+    margin-bottom: 42px;
+}
+
+.university-brand { gap: 14px; }
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 13px;
+    background: #d9e8f2;
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 800;
+}
+.brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-copy strong { color: #fff; font-size: 18px; letter-spacing: -.2px; }
+.brand-copy small { color: #c7d7e5; font-size: 12px; margin-top: 3px; }
+.university-links { align-items: center; }
+.university-links .nav-link { color: #e8f1f7; font-weight: 600; }
+.university-links .nav-link:hover,
+.university-links .nav-link:focus-visible { background: #31536f; color: #fff; }
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    margin: 0 0 7px;
+}
+.page-heading { margin-bottom: 25px; }
+h1 { color: var(--ink); font-size: 34px; font-weight: 700; line-height: 1.2; }
+.page-description { color: var(--muted); font-size: 15px; }
+.add-student-button { white-space: nowrap; }
+.btn { border-radius: 8px; }
+.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    box-shadow: 0 4px 10px rgba(21, 93, 134, .14);
+}
+.btn-primary:hover, .btn-primary:focus { background: #0e486c; border-color: #0e486c; }
+.btn-outline-primary { border-color: #abc5d9; }
+
+.records-panel, .student-form, .welcome-panel {
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(27, 53, 78, .06);
+}
+.records-panel { overflow: hidden; }
+.search-toolbar { padding: 24px 26px 16px; }
+.toolbar-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: end;
+    gap: 16px;
+}
+.toolbar-field { min-width: 0; }
+.toolbar-field .form-control { max-width: none; margin: 0; }
+.toolbar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+.toolbar-footer .form-text { margin: 0; }
+.clear-search {
+    background: none;
+    border: 0;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 0;
+    cursor: pointer;
+}
+.clear-search:hover { text-decoration: underline; }
+.clear-search:disabled { color: #8b9bab; cursor: default; text-decoration: none; }
+
+.table thead th {
+    background: #f1f5f9;
+    color: #455e73;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.table tbody tr:nth-child(even) { background: #fbfdff; }
+.table-hover tbody tr:hover { background: #edf5fa; }
+.table th, .table td { padding: 17px 18px; }
+.table tbody th { color: var(--ink); }
+.table td:last-child { text-align: right; white-space: nowrap; }
+#student-no-results td { text-align: center; }
+
+.student-form { padding: 30px; }
+.form-messages { max-width: 800px; }
+.form-section-title, .delete-section h2 {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 15px;
+}
+.required-mark { color: #ad3441; font-weight: 700; }
+.student-fields { gap: 4px 24px; }
+.student-fields .form-group { margin-bottom: 19px; }
+.form-control { border-radius: 8px; }
+.form-actions { margin-top: 5px; }
+.delete-section {
+    background: #fff;
+    border: 1px solid #ebd8dc;
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: 0 8px 24px rgba(27, 53, 78, .04);
+}
+.delete-section h2 { margin-bottom: 4px; }
+.delete-section p { max-width: 440px; }
+.modal-content { border-radius: 14px; }
+
+.welcome-panel {
+    max-width: 850px;
+    padding: 48px;
+    border-top: 5px solid var(--blue);
+}
+.welcome-panel h1 { max-width: 650px; font-size: 42px; }
+.welcome-panel p:not(.eyebrow) { max-width: 540px; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 767px) {
+    .university-nav { padding: 17px 18px; margin-bottom: 30px; }
+    .university-links { margin-top: 16px; }
+    .page-heading { gap: 16px; }
+    .toolbar-grid { grid-template-columns: minmax(0, 1fr); }
+    .student-form { padding: 23px; }
+    .welcome-panel { padding: 32px; }
+    .welcome-panel h1 { font-size: 34px; }
+}
+
+@media (max-width: 640px) {
+    .university-links { display: flex; gap: 2px; }
+    .university-links .nav-link { font-size: 13px; padding: 6px 9px; }
+    .page-heading h1 { font-size: 29px; }
+    .add-student-button { width: 100%; text-align: center; }
+    .search-toolbar { padding: 20px; }
+    .toolbar-footer { align-items: flex-start; flex-direction: column; }
+    .table-responsive { overflow: visible; }
+    .table, .table tbody { display: block; width: 100%; }
+    .table thead { display: none; }
+    .table tbody tr[data-student-row] {
+        display: block;
+        margin: 14px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .table tbody tr[data-student-row]:last-of-type { margin-bottom: 16px; }
+    .table tbody th, .table tbody td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+        border-top: 1px solid #e8eef3;
+        padding: 10px 14px;
+        text-align: right;
+        overflow-wrap: anywhere;
+        white-space: normal !important;
+    }
+    .table tbody th { border-top: 0; }
+    .table tbody th::before, .table tbody td::before {
+        content: attr(data-label);
+        flex: 0 0 84px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-align: left;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+    }
+    .table tbody td:last-child a { margin-left: auto; }
+    #student-no-results { display: block; }
+    #student-no-results td { display: block; padding: 30px 18px; text-align: center; }
+    #student-no-results td::before { content: none; }
+}

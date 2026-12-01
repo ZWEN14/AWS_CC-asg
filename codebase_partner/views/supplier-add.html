@@ -1,0 +1,29 @@
+{{>header}}
+<div class="container app-shell">
+    {{>nav}}
+    <div class="page-heading form-heading">
+        <div>
+            <a class="back-link" href="/students">&larr; Back to students</a>
+            <p class="eyebrow">STUDENT MANAGEMENT</p>
+            <h1>Add student</h1>
+            <p class="page-description">Enter the details below to create a student record.</p>
+        </div>
+    </div>
+    <div class="form-messages">
+        {{#errors}}
+        <div class="alert alert-warning" role="alert">
+            {{msg}}
+        </div>
+        {{/errors}}
+    </div>
+    <form action="/supplier-add" method="POST" class="student-form">
+        <h2 class="form-section-title">Student details</h2>
+        {{>supplier-form-fields}}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save student</button>
+            <a class="btn btn-outline-secondary" href="/students">Cancel</a>
+        </div>
+    </form>
+
+</div>
+{{>footer}}
