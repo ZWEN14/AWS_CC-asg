@@ -124,6 +124,10 @@ h1 { color: var(--ink); font-size: 34px; font-weight: 700; line-height: 1.2; }
 .table td:last-child { text-align: right; white-space: nowrap; }
 #student-no-results td { text-align: center; }
 
+.form-heading, .form-messages, .student-form, .delete-section {
+    margin-left: auto;
+    margin-right: auto;
+}
 .student-form { padding: 30px; }
 .form-messages { max-width: 800px; }
 .form-section-title, .delete-section h2 {

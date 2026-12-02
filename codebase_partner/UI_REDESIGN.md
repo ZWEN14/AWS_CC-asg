@@ -17,6 +17,7 @@ This copy keeps the existing Express routes, database code, Secrets Manager setu
 - `views/nav.html`, `views/home.html`: compact university navigation and clearer landing page.
 - `views/supplier-list-all.html`: clearer directory heading, search/sort toolbar, action labels, and mobile table labels.
 - `views/supplier-add.html`, `views/supplier-update.html`, `views/supplier-form-fields.html`: clearer form structure and field guidance; existing server-side validation and deletion confirmation remain.
+- `public/css/redesign.css`: keeps the add/edit headings, feedback, forms, and delete panel aligned in the centre of the page.
 - `views/header.html`, `public/css/redesign.css`: a separate style layer loaded after the original CSS, including mobile record cards.
 - `public/js/students.js`: original search now also matches state; adds name A–Z/Z–A sorting and clear-search. These controls only rearrange/filter displayed rows and do not modify the database.
 
